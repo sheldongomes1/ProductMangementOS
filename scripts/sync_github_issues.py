@@ -6,7 +6,7 @@
   Re-runs are idempotent: only the gh_* frontmatter fields and the title are refreshed;
   status, priority, Next Actions and the Progress Log are yours and are never overwritten.
 - Closed on GitHub -> status d + moved to Tasks/archive/. Reopened -> back to Tasks/, status n.
-- linkedin-coach issues labelled `network` go to one contacts list instead of task files:
+- linkedin-coach issues labelled `network` become outreach tasks AND are indexed in one contacts list:
   Knowledge/google-network-targets.md (only the block between the gh-sync markers is rewritten).
 
 Usage: python3 scripts/sync_github_issues.py [--dry-run]
@@ -63,16 +63,17 @@ def get_field(fm, key):
 def new_task(repo, iss, labels):
     title = re.sub(r"^\[\w+\]\s*", "", iss["title"])
     is_bug = "bug" in labels
+    contact = is_contact(repo, labels)
     body = (iss.get("body") or "").strip()
     if len(body) > 2000:
         body = body[:2000].rstrip() + "\n\n…(truncated, see GitHub)"
     fm = "\n".join([
         f"title: {q(title)}",
-        "category: technical",
+        f"category: {'outreach' if contact else 'technical'}",
         f"priority: {'P1' if is_bug else 'P2'}",
         "status: n",
         f"created_date: {iss['createdAt'][:10]}",
-        "goal_ref: Goal 2 (AI Product Portfolio)",
+        f"goal_ref: {'Goal 1 (Google PM Readiness)' if contact else 'Goal 2 (AI Product Portfolio)'}",
         "source: github",
         f"gh_repo: {repo}",
         f"gh_issue: {iss['number']}",
@@ -82,10 +83,15 @@ def new_task(repo, iss, labels):
         f"gh_updated: {iss['updatedAt'][:10]}",
     ])
     quoted = "\n".join("> " + l if l else ">" for l in body.splitlines()) or "> (no description)"
+    actions = ("- [ ] Engage with a recent post (comment with substance)\n"
+               "- [ ] Send connection note using the outreach angle above\n"
+               "- [ ] Log reply / next step here; close the GitHub issue when done"
+               if contact else "- [ ] Triage: keep, schedule, or close on GitHub")
+    see_also = " Indexed in [[google-network-targets]]." if contact else ""
     return (f"---\n{fm}\n---\n\n# {title}\n\n## Context\n"
             f"Mirrored from GitHub [{repo}#{iss['number']}]({iss['url']}). "
-            f"GitHub is the source of truth; close the issue there to archive this task.\n\n"
-            f"{quoted}\n\n## Next Actions\n- [ ] Triage: keep, schedule, or close on GitHub\n\n"
+            f"GitHub is the source of truth; close the issue there to archive this task.{see_also}\n\n"
+            f"{quoted}\n\n## Next Actions\n{actions}\n\n"
             f"## Progress Log\n- {TODAY}: Imported from GitHub.\n")
 
 
@@ -131,12 +137,28 @@ def sync_task(repo, iss, labels, stats):
             path.rename(target)
 
 
+def body_field(body, label):
+    m = re.search(rf"\*\*{label}:\*\*\s*(.+)", body or "")
+    return m.group(1).strip().replace("|", "/") if m else ""
+
+
+def first_angle(body):
+    # Most contacts list angles as bullets under "**Value-add angles:**"; take the first, trimmed.
+    m = re.search(r"\*\*Value-add angles:\*\*\s*\n\s*[-*]\s*(.+)", body or "")
+    if not m:
+        return ""
+    s = m.group(1).strip().replace("|", "/")
+    return s if len(s) <= 160 else s[:157].rstrip() + "…"
+
+
 def render_contacts(contacts):
-    rows = ["| Contact | Status | Issue | Opened |", "|---|---|---|---|"]
+    rows = ["| Contact | Outreach angle | Outreach status | Issue |", "|---|---|---|---|"]
     for c in sorted(contacts, key=lambda c: (c["state"] != "OPEN", c["title"])):
         title = re.sub(r"^\[\w+\]\s*", "", c["title"]).replace("|", "/")
-        state = "open" if c["state"] == "OPEN" else "done"
-        rows.append(f"| {title} | {state} | [#{c['number']}]({c['url']}) | {c['createdAt'][:10]} |")
+        status = "done (closed)" if c["state"] != "OPEN" else body_field(c["body"], "Outreach status") or "open"
+        angle = body_field(c["body"], "Outreach angle") or first_angle(c["body"])
+        rows.append(f"| [[gh-linkedin-coach-{c['number']}\\|{title}]] | {angle} "
+                    f"| {status} | [#{c['number']}]({c['url']}) |")
     return f"{START}\n_Synced {TODAY} from linkedin-coach issues labelled `network`. Close an issue on GitHub to mark the contact done._\n\n" + "\n".join(rows) + f"\n{END}"
 
 
@@ -173,8 +195,7 @@ def main():
             labels = [l["name"] for l in iss["labels"]]
             if is_contact(repo, labels):
                 contacts.append(iss)
-            else:
-                sync_task(repo, iss, labels, stats)
+            sync_task(repo, iss, labels, stats)
     if contacts:
         stats["contacts"] = len(contacts)
         write_contacts(contacts)

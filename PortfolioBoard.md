@@ -10,7 +10,7 @@ kanban-plugin: board
 - [x] **Cancel FMP Premium** (~$70/mo, unused since RedInk v2 was cut) @{2026-10-16} #P0
 - [ ] **Secure plaintext secrets** in `~/AIProjects/`: `llm_keys.md`, `llm_keys (1).md`, `github-recovery-codes.txt`. Move them to a password manager and rotate the keys. #P0
 - [ ] **Commit product-os** (planning layer never committed since Feb 20). #P1
-- [x] **Triaged GitHub issues** @{2026-10-16}: 7 closed, 19 mirrored in `Tasks/gh-*.md` (3 P1 / 7 P2 / 9 P3). Daily sync: `scripts/sync_github_issues.py`. #P1
+- [x] **Triaged GitHub issues** @{2026-10-16}: 16 closed (verified each muse premise against the code), 10 build tasks kept (3 P1 / 7 P2). Daily sync: `scripts/sync_github_issues.py`. #P1
 - [ ] [[gh-qqq-eval-suite-2|qqq-eval-suite#2: model-identity receipts for judges]] (commit the 72 pending files first; model-risk story for RBC) #P1
 - [ ] [[gh-pm-confessional-4|pm-confessional#4: golden search eval for the rerank path]] #P1
 - [ ] [[gh-redink-ui-16|redink-ui#16: GOOG/GOOGL double-count bug]] #P1
@@ -30,6 +30,7 @@ kanban-plugin: board
 
 - [ ] [[apply-to-google|Apply to Google PM Role]] (long-term goal; blockers met, timing after RBC outcome) #P1
 - [ ] [[google-network-building|Build Google PM Network on LinkedIn]] #P2
+- [ ] **22 Google contacts to network with**, each an outreach task (`Tasks/gh-linkedin-coach-*`) with a value-add angle tied to your eval-gate work. Index: [[google-network-targets]]. Ali Douvre's note is drafted and unsent. #P2
 - [ ] [[fill-knowledge-gaps|Complete FILL IN Items in Knowledge Base]] #P2
 - [ ] [[create-voice-guide|Run Voice Interview + Finalize VOICE.md]] #P2
 
