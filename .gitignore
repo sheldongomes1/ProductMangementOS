@@ -59,3 +59,5 @@ test_*.py
 .mcp_cache/
 *.pid
 *.lock
+# Archived personal task files (same privacy as Tasks/*.md)
+Tasks/archive/

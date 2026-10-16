@@ -1,7 +1,13 @@
 # Goals & Strategic Priorities
 
 ## North Star
-Get hired at Google as a Product Manager by demonstrating deep AI product thinking through shipped mini-products, structured evals, and authentic public insights — proving I can build, ship, and reason about AI products at Google's bar.
+Get hired at Google as a Product Manager by demonstrating deep AI product thinking through a shipped, eval-first AI product — proving I can build, ship, and reason about AI at Google's bar.
+
+**Timeline (two phases):**
+- **April 25, 2026** — RedInk demo video submitted (Hamel + Marily course deadline)
+- **Q3 2026** — Google application ready: RedInk at Google-bait bar + warm referral + mock interviews + 20+ LinkedIn posts
+
+Getting hired at Google is not an April event. April 25 ships the product. May–June upgrades it to portfolio quality. Q3 is when to apply.
 
 ## Active Goals
 

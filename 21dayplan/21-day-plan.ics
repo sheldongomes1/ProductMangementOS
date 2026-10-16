@@ -1,0 +1,196 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ProductOS//21-Day Agentic AI Bootcamp//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:21-Day Agentic AI Bootcamp
+BEGIN:VEVENT
+UID:21day-d01@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260614
+DTEND;VALUE=DATE:20260615
+SUMMARY:Day 1 · Env Setup + AI PM Job Landscape
+DESCRIPTION:P0: Install Claude Code + OpenClaw and run a test command in each. Watch "AI Jobs Landscape" and write 3 bullets on Google AI PM hiring signals. Write your 3-sentence "why AI PM now" statement.\nP1 [CRITICAL]: In qqq-anomaly-lab-repo, commit + push the 8 untracked transcript files. Merge scoring-pipeline's feat/auto-20260408-1316 branch to main. Commit redink-ui's Cloud Run config.\nP2: Add target Google AI PM roles + referral contacts to PortfolioBoard.\n\nWork from: product-os -> qqq-anomaly-lab-repo + scoring-pipeline + redink-ui (commit sweep).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d02@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:Day 2 · History of Agentic AI + CLAUDE.md
+DESCRIPTION:P0: Watch "A Brief History of Agentic AI" and add one paragraph to your CLAUDE.md context section. Run Claude Code over 3 Google AI-PM JDs and list the top 5 required skills.\nP1 [FLAGSHIP]: In qqq-anomaly-lab-repo, run the transcript spot-check (6 tickers / 24 calls via spot_check_transcripts.py). Confirm FMP->structure->Haiku output is clean. Fix breakage before the full run.\nP2: Paste the documented "why no RAG" rationale (task_definition.md:296) into your interview talking-point doc.\n\nWork from: product-os -> qqq-anomaly-lab-repo (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d03@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260616
+DTEND;VALUE=DATE:20260617
+SUMMARY:Day 3 · Agentic Loop & Harness Pattern
+DESCRIPTION:P0: Watch "Agentic Loop and What's Changing" and write a 5-line summary of the harness pattern (plan-act-observe-repeat). [Screenshot was cut off; rest inferred.]\nP1 [FLAGSHIP]: Kick off the full transcript ingestion (~2,250 transcripts, Q1 2020-current, ~91 QQQ cos) to GCS via precompute_transcripts.py. Monitor for rate-limits/errors; let it run.\nP2: Diagram RedInk's current one-shot LLM calls and mark where the agentic loop will go.\n\nWork from: product-os -> qqq-anomaly-lab-repo (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d04@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260617
+DTEND;VALUE=DATE:20260618
+SUMMARY:Day 4 · Claude Code vs OpenClaw vs Hermes
+DESCRIPTION:P0: Configure OpenClaw. Write a 1-page "Claude Code vs OpenClaw: when to use which" with 3 scenarios.\nP1 [FLAGSHIP]: Structure all ingested transcripts (regex split + pivot-phrase Q&A + Haiku role classification via structure_transcripts.py). Upload structured JSON to GCS. Verify the structured count matches the ingested count.\nP2: Draft the "Build vs Buy: Claude Code vs OpenClaw for RedInk" note.\n\nWork from: product-os -> qqq-anomaly-lab-repo (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d05@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260618
+DTEND;VALUE=DATE:20260619
+SUMMARY:Day 5 · n8n Foundations + First Automation
+DESCRIPTION:P0: Set up n8n; build WF1 (Slack-to-email) and WF2 (job-listing scraper) and confirm both run. Answer 1 product-sense question in writing using CIRCLES.\nP1 [FLAGSHIP]: In scoring-pipeline, build the transcript-vs-filing divergence scoring step (load transcript + MD&A from GCS, prompt Claude, output divergence_label + cited_passage + rationale). Test on 3 filings.\nP2: Point the n8n scraper at Google AI PM postings (Careers + LinkedIn).\n\nWork from: product-os -> scoring-pipeline (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d06@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260619
+DTEND;VALUE=DATE:20260620
+SUMMARY:Day 6 · n8n Advanced + Stories
+DESCRIPTION:P0: Build WF3 (AI-news RSS) and WF4 (Google AI-PM req alert). Write STAR stories for your top 10 behavioral questions.\nP1 [FLAGSHIP]: In scoring-pipeline, wire 10-K (annual) narratives into the divergence scoring for Q4 comparison (10-K narratives already extracted, 475 files). Test on 3 annual filings.\nP2: Draft a RedInk STAR story (precision 33-90% via eval-driven dev).\n\nWork from: product-os -> scoring-pipeline (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d07@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260621
+SUMMARY:Day 7 · Week 1 Review + Mock Interview
+DESCRIPTION:P0: Complete a full mock (1 technical + 1 product + 1 execution) and write down your 3 weakest answers. Produce a 1-page Week-1 cheat sheet.\nP1 [FLAGSHIP dress rehearsal]: Run the full pipeline end-to-end. Materialize transcript + 10-K divergence to BigQuery. Spot-verify 5 known cases (e.g., WBD Q2 2022) and fix obvious errors.\nP2: Record the 90-second RedInk demo narration.\n\nWork from: product-os -> scoring-pipeline (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d08@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260622
+SUMMARY:Day 8 · mini-Steve (OpenClaw) · SHIP v2
+DESCRIPTION:P0: Build the mini-Steve assistant scaffold in OpenClaw (calendar + email stub that runs).\nP1 [SHIP]: Surface transcript-vs-filing divergence in redink-ui (new column/view from the new BQ table). Restore the CD workflow. Deploy to tryredink.dev and verify v2 is live.\nP2: Write a 1-paragraph mini-Steve portfolio blurb.\n\nWork from: product-os -> redink-ui (P1 ship).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d09@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260622
+DTEND;VALUE=DATE:20260623
+SUMMARY:Day 9 · Calendar & Email Automation
+DESCRIPTION:P0: Add working calendar + email automation to mini-Steve (multi-step tool use, end-to-end test).\nP1 [G4 grounding]: In redink-ui, display divergence_rationale (currently fetched but never shown) and hyperlink each cited passage to its SEC filing source.\nP2: Use mini-Steve to draft outreach to 3 Google contacts.\n\nWork from: product-os -> redink-ui (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d10@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260623
+DTEND;VALUE=DATE:20260624
+SUMMARY:Day 10 · PRD to Prototype
+DESCRIPTION:P0: Take a written PRD to a working prototype with Claude Code and run it.\nP1 [G4 grounding]: In scoring-pipeline, add cited_passage to the analyst-briefs and analyst-actions output schemas (they already receive it as input). Re-run and confirm citations persist to BigQuery.\nP2: Save the PRD-to-prototype as a case-study draft.\n\nWork from: product-os -> scoring-pipeline (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d11@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260624
+DTEND;VALUE=DATE:20260625
+SUMMARY:Day 11 · OpenClaw Architecture
+DESCRIPTION:P0: Write the OpenClaw architecture teardown (good/bad/ugly: security, cost, legal) as a 1-pager.\nP1 [G2 agentic]: In scoring-pipeline, write the spec for the "investigate this anomaly" multi-step workflow (fetch filing -> pull drivers -> check divergence -> propose next artifact, with tool use).\nP2: Reuse the teardown as a Week-3 system-design case study.\n\nWork from: product-os -> scoring-pipeline (P1 spec).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d12@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260625
+DTEND;VALUE=DATE:20260626
+SUMMARY:Day 12 · Build vs Buy
+DESCRIPTION:P0: Write a reusable Build-vs-Buy framework doc and apply it to one real RedInk decision (FMP vs build scraper).\nP1 [G2 agentic]: Build the agentic-loop MVP in scoring-pipeline (multi-step, at least 1 real tool call, returns a grounded next-step). Test on 2 anomalies.\nP2: Record a 60-second Loom explaining the agentic workflow.\n\nWork from: product-os -> scoring-pipeline (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d13@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+SUMMARY:Day 13 · Vibe Coding Interviews
+DESCRIPTION:P0: Do 2 timed vibe-coding prompts and note your mistakes.\nP1 [G2 agentic]: Wire the "investigate anomaly" workflow into redink-ui (button -> multi-step run -> result panel). Verify it works on the live app.\nP2: Record a vibe-coding session as portfolio evidence.\n\nWork from: product-os -> redink-ui + scoring-pipeline (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d14@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260628
+SUMMARY:Day 14 · HM Prep + Week 2 Review
+DESCRIPTION:P0: Run AI-assisted HM-call prep. Finalize mini-Steve + RedInk v2 as case-study material.\nP1 [G7 telemetry]: Instrument scoring-pipeline LLM calls - capture .usage tokens, cost, and latency per call and log to a run summary. (Zero observability today.)\nP2: Line up a Google referral; confirm Google networking calls for week of Jul 1.\n\nWork from: product-os -> scoring-pipeline (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d15@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260629
+SUMMARY:Day 15 · Evals + Observability
+DESCRIPTION:P0: Read eval best-practices and write 3 takeaways.\nP1 [G6+G7 evals]: In qqq-eval-suite, add ~15 metrics (coverage/calibration/drift) to cross 35->50+, AND instrument judge runs with latency/cost/token/failure capture. Produce an updated scorecard.\nP2: Draft the "evals are the PRD" LinkedIn post (VOICE.md).\n\nWork from: product-os -> qqq-eval-suite (P1 build).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d16@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260629
+DTEND;VALUE=DATE:20260630
+SUMMARY:Day 16 · System-Design Case Study
+DESCRIPTION:P0: Practice explaining OpenClaw as a system-design case in a mock loop.\nP1 [G8 bundle]: Produce the RedInk system-design diagram (data -> scoring -> UI -> evals) and save to product-os/architecture/.\nP2: Add precision/recall + a threshold curve to the eval suite (stretch on top of Day 15).\n\nWork from: product-os (architecture/) + qqq-eval-suite (P2).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d17@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+SUMMARY:Day 17 · Publish Case Study #1
+DESCRIPTION:P0: Write and publish RedInk case study #1 (problem, approach, evals, results).\nP1 [G8 bundle]: Record the 2-minute RedInk demo video from the existing storyboard (redink-ui/docs/video-storyboards.md, live app at tryredink.dev). Export and save.\nP2: Post the case study to LinkedIn (VOICE.md).\n\nWork from: product-os (case study) + redink-ui (demo video).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d18@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+SUMMARY:Day 18 · Case Study #2 · Google window opens
+DESCRIPTION:P0: Write and publish case study #2 (mini-Steve or PRD-to-prototype).\nP1 [GOOGLE GATE]: Submit at least 1 Google AI PM application with portfolio links attached.\nP2: Turn on the n8n job-search automations.\n\nWork from: product-os (writing/career).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d19@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260702
+DTEND;VALUE=DATE:20260703
+SUMMARY:Day 19 · Take-Home Mastery
+DESCRIPTION:P0: Run one full take-home case end-to-end with a proven structure.\nP1 [G8 bundle]: Close out the professional bundle - verify live link, README, arch diagram (D16), demo video (D17), eval report; publish the LinkedIn post. Tick every Google-bait checklist item.\nP2: Secure a Google referral; follow up on the application.\n\nWork from: product-os + redink-ui (P1 bundle).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d20@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260703
+DTEND;VALUE=DATE:20260704
+SUMMARY:Day 20 · Full Interview Loop
+DESCRIPTION:P0: Complete a full AI PM loop (technical + product + execution + vibe coding) and log feedback.\nP1 [portfolio]: Dry-run the Demo Day presentation across all 3 projects and time it to 10 minutes or less.\nP2: Drill your single weakest interview dimension.\n\nWork from: product-os (interview prep).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:21day-d21@productos
+DTSTAMP:20260615T120000Z
+DTSTART;VALUE=DATE:20260704
+DTEND;VALUE=DATE:20260705
+SUMMARY:Day 21 · Demo Day + Delivery
+DESCRIPTION:P0: Deliver the Demo Day presentation and write a debrief.\nP1 [portfolio]: Publish all portfolio artifacts + 3 case studies. Confirm every Google-bait checklist is green.\nP2: Write your 30-day post-bootcamp job-search plan.\n\nWork from: product-os (Demo Day + publishing).
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
