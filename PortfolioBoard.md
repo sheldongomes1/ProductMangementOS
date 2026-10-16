@@ -10,7 +10,11 @@ kanban-plugin: board
 - [x] **Cancel FMP Premium** (~$70/mo, unused since RedInk v2 was cut) @{2026-10-16} #P0
 - [ ] **Secure plaintext secrets** in `~/AIProjects/`: `llm_keys.md`, `llm_keys (1).md`, `github-recovery-codes.txt`. Move them to a password manager and rotate the keys. #P0
 - [ ] **Commit product-os** (planning layer never committed since Feb 20). #P1
-- [ ] **Triage 26 GitHub issues** mirrored to `Tasks/gh-*.md` (daily sync: `scripts/sync_github_issues.py`). Close stale redink-ui April issues on GitHub first. #P1
+- [x] **Triaged GitHub issues** @{2026-10-16}: 7 closed, 19 mirrored in `Tasks/gh-*.md` (3 P1 / 7 P2 / 9 P3). Daily sync: `scripts/sync_github_issues.py`. #P1
+- [ ] [[gh-qqq-eval-suite-2|qqq-eval-suite#2: model-identity receipts for judges]] (commit the 72 pending files first; model-risk story for RBC) #P1
+- [ ] [[gh-pm-confessional-4|pm-confessional#4: golden search eval for the rerank path]] #P1
+- [ ] [[gh-redink-ui-16|redink-ui#16: GOOG/GOOGL double-count bug]] #P1
+- [ ] Add a verification gate to the `muse` idea generator (check repo claims with `git ls-files` before filing; 1 false premise + 1 duplicate in the Oct 16 batch) #P2
 
 
 ## Active builds (eval-first AI)
