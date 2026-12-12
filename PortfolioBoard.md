@@ -6,15 +6,19 @@ kanban-plugin: board
 
 ## Now
 
+WIP limit until Dec 31: the inference track + pm-confessional#4 only. Build queue: `BACKLOG.md` → "Now: build queue"; all ideas: `ideas/INDEX.md`.
+
+- [ ] **Inference engineering course** (Maven, finish by Dec 31): study blocks per `~/AIProjects/inference-study-plan.md`; hands-on track on the RedInk investigator, worksheets in `scoring-pipeline/build-ideas/inference-track/` (Dec 20, 23, 27, 29, 31) @{2026-12-31} #P0
 - [ ] **RBC interviews** (active process). Prep with RedInk + eval-gate stories. #P0
 - [x] **Cancel FMP Premium** (~$70/mo, unused since RedInk v2 was cut) @{2026-10-16} #P0
 - [ ] **Secure plaintext secrets** in `~/AIProjects/`: `llm_keys.md`, `llm_keys (1).md`, `github-recovery-codes.txt`. Move them to a password manager and rotate the keys. #P0
 - [x] **Commit product-os** locally @{2026-10-16} (NOT pushed: GitHub remote is public; make it private before pushing). #P1
 - [x] **Triaged GitHub issues** @{2026-10-16}: 16 closed (verified each muse premise against the code), 10 build tasks kept (3 P1 / 7 P2). Daily sync: `scripts/sync_github_issues.py`. #P1
-- [ ] [[gh-qqq-eval-suite-2|qqq-eval-suite#2: model-identity receipts for judges]] (commit the 72 pending files first; model-risk story for RBC) #P1
-- [ ] [[gh-pm-confessional-4|pm-confessional#4: golden search eval for the rerank path]] #P1
+- [ ] [[gh-qqq-eval-suite-2|qqq-eval-suite#2: model-identity receipts for judges]] (commit the 72 pending files first; model-risk story for RBC; starts after Dec 31) #P1
+- [ ] [[gh-pm-confessional-4|pm-confessional#4: golden search eval for the rerank path]] (live app still pins gemini-2.5-flash/-lite past the Dec 1 auto-route date; smallest step only until Dec 31) #P1
 - [ ] [[gh-redink-ui-16|redink-ui#16: GOOG/GOOGL double-count bug]] #P1
-- [ ] Add a verification gate to the `muse` idea generator (check repo claims against the code before filing; of 15 build ideas on Oct 16, 2 had false premises, 1 was a duplicate, 2 were already built) #P2
+- [ ] Add a verification gate to the `muse` idea generator (check repo claims against the code before filing; of 15 build ideas on Oct 16, 2 had false premises, 1 was a duplicate, 2 were already built). 2026-12-12 triage of 72 ideas confirmed it: 17 duplicates, divergence pillar pitched 8x. Paste-ready rules: `ideas/MUSE-RULES.md` #P2
+- [x] **Triaged 72 muse build ideas** @{2026-12-12}: 2 build, 4 next, 32 park, 17 dup, 18 kill. Index: `ideas/INDEX.md`; sync: `scripts/sync_build_ideas.py` #P1
 
 
 ## Active builds (eval-first AI)
