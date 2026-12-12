@@ -68,11 +68,18 @@ Which board are we working on today?
    `bash scripts/weekly-refresh.sh --force` now. This is the notification channel for the scheduler (the
    machine has no `notify-send`/mail). Also note if the last successful refresh is >8 days old (overdue).
 
+   **Also read `ideas/SYNC-STATUS.md`** (daily build-ideas sync, `product-os-ideas.timer` at 08:15).
+   Flag it FIRST if the header says `FAILED` (quote the Error line and the fix), or if `Last success`
+   is more than 48 hours old: that means the timer itself stopped (check
+   `systemctl --user list-timers | grep ideas`). If it is OK and "awaiting triage" is above 0, list
+   those new ideas and offer to triage them against `BACKLOG.md` → "Now: build queue".
+
 6. **Report in this format:**
 ```
 ## Session Brief — [date]
 **Board:** [RedInk Sprint | Portfolio]
 **Refresh:** [OK, last <date> | ⚠️ FAILED <date>, attempt N — retrying Fri/Sun/Mon]
+**Ideas sync:** [OK, last <date>, N awaiting triage | ⚠️ FAILED <date>: <error> | ⚠️ STALE, last success <date>]
 **Status:** [one line on each active repo — from memory files]
 **Overdue / at risk:** [list]
 **Suggested focus today:** [top 3 tasks from chosen board]
